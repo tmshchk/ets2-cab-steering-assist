@@ -1,6 +1,6 @@
 # Cab Steering Assist для ETS2
 
-Русский · [English](README.md)
+[English](README.en.md) · [Русский](README.ru.md)
 
 Подруливание клавиатурой во время обзора мышью в Euro Truck Simulator 2.
 
@@ -117,21 +117,8 @@ high_speed_kmh=60
 в журнале означают, что обе игровые команды найдены.
 Начинайте проверку на стоящем грузовике, затем попробуйте манёвр на малой скорости.
 
-## Сборка из исходников
-
-В репозитории есть MinHook 1.3.4 и заголовки SCS SDK 1.17. Проверена сборка
-Clang 20.1.3 с заголовками и библиотеками MinGW из Windhawk. В PowerShell:
-
-```powershell
-./build.ps1
-# Либо укажите папку, содержащую clang++.exe и clang-20.exe:
-./build.ps1 -CompilerRoot 'C:\path\to\compiler\bin'
-```
-
-Скрипт собирает DLL x64, выполняет проверки расчётов и разбора настроек и
-помещает результат в `dist`. `./package.ps1` создаёт ZIP релиза.
-Сборка MSVC не проверялась. Лицензии зависимостей — в [THIRD-PARTY.md](THIRD-PARTY.md).
-
 ## Лицензия
 
-[MIT](LICENSE). Неофициальный проект, не связанный с SCS Software.
+[MIT](LICENSE.txt). Лицензии зависимостей — в [THIRD-PARTY.txt](THIRD-PARTY.txt).
+В репозитории находятся готовый плагин и документация.
+Неофициальный проект, не связанный с SCS Software.

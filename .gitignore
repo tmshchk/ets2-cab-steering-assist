@@ -1,9 +1,0 @@
-/dist/
-/backups/
-*.zip
-*.log
-*.o
-*.exe
-*.dll
-*.sii
-.DS_Store
