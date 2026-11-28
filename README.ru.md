@@ -33,7 +33,7 @@
 
 ## Скачать и установить
 
-1. Скачайте ZIP для Windows из [Releases](https://github.com/tmshchk/cab-steering-assist/releases/latest).
+1. Скачайте ZIP для Windows из [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest).
 2. Полностью закройте ETS2.
 3. Скопируйте `cab_steering_assist.dll` и `cab_steering_assist.ini` в:
 

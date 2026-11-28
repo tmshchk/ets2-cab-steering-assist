@@ -33,7 +33,7 @@ check the camera number; cab mouse look is the intended and tested use case.
 
 ## Download and install
 
-1. Download the Windows ZIP from [Releases](https://github.com/tmshchk/cab-steering-assist/releases/latest).
+1. Download the Windows ZIP from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest).
 2. Completely close ETS2.
 3. Extract `cab_steering_assist.dll` and `cab_steering_assist.ini` into:
 

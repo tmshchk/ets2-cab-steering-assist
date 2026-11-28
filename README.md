@@ -9,7 +9,7 @@ Keyboard steering during mouse look. / Подруливание клавиату
 Assign steering keys inside the game. Adjust steering rates in the INI.
 Кнопки назначаются в игре. Скорость поворота настраивается в INI.
 
-[Downloads / Скачать](https://github.com/tmshchk/cab-steering-assist/releases/latest)
+[Downloads / Скачать](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest)
 
 ## Files / Файлы
 
