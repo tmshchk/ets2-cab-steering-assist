@@ -1,51 +1,48 @@
-# Cab Steering Assist — source code / исходники
+# Cab Steering Assist
 
-Source package for Cab Steering Assist 0.5.0.
-Пакет исходников Cab Steering Assist 0.5.0.
+**Euro Truck Simulator 2 · Windows x64 · v0.5.0**
 
-Plugin and user documentation / плагин и инструкция:
-https://github.com/tmshchk/ets2-cab-steering-assist
+[English](README.en.md) | [Русский](README.ru.md)
 
-## Build / Сборка
+## English
 
-Windows x64; tested with Clang 20.1.3 and MinGW headers/libraries from Windhawk.
-Проверена сборка Clang 20.1.3 с заголовками и библиотеками MinGW из Windhawk.
+I play ETS2 with a keyboard and mouse, using the mouse to steer. Holding the
+cab's look button freezes steering, which is inconvenient at junctions and
+roundabouts: I want to look for traffic and still be able to adjust my turn.
+I couldn't find an existing solution, and the in-game settings didn't fix it,
+so I wrote this plugin.
 
-```powershell
-./build.ps1
-# Optional compiler directory / другая папка компилятора:
-./build.ps1 -CompilerRoot 'C:\path\to\compiler\bin'
-```
+**Cab Steering Assist lets you steer with the keyboard while mouse look is
+active.** In my setup, I hold RMB to look around and make corrections with the
+steering keys. Release the look button and mouse steering continues from the
+updated position. The plugin follows your in-game look binding, so RMB is not required.
 
-The compiler directory must contain clang++.exe and clang-20.exe and a working
-x86_64-w64-windows-gnu toolchain. No MSVC build has been verified.
-Скрипт собирает DLL и запускает проверки. Результат находится в dist.
-Он не устанавливает DLL в игру и не меняет профиль.
+Assign **Steer left / Steer right inside ETS2**. Adjust button-steering rates
+separately in the INI, with gentler corrections at higher speeds.
 
-All required MinHook sources and SCS SDK headers are included.
-Зависимости включены: MinHook 1.3.4 и заголовки SCS SDK 1.17.
+Tested with **ETS2 1.62.3.3, Windows x64, single-player**. Only the executable
+hash listed in the full instructions is supported.
 
-The implementation is restricted to the EXE hash documented in plugin.cpp.
-Поддерживается только проверенный хеш EXE ETS2 1.62.3.3, указанный в plugin.cpp.
+[Download](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest) · [Installation and settings](README.en.md)
 
-Compiler file-prefix mapping prevents this project's absolute source paths from
-being embedded through __FILE__ in newly built binaries.
-Абсолютные пути этой папки заменяются относительными при сборке.
+## Русский
 
-## Contents / Состав
+Я играю в ETS2 с клавиатуры и мыши: мышью поворачиваю руль. Когда зажимаю кнопку
+обзора из кабины, руление блокируется. На перекрёстках и кольцевом движении это
+неудобно — хочется посмотреть по сторонам и при этом продолжать корректировать
+поворот. Готового решения я не нашёл, а штатные настройки игры проблему не
+решили. Поэтому написал этот плагин.
 
-- plugin.cpp: telemetry, native hook and game steering action lookup.
-- config.hpp: INI reading and validation.
-- steering.hpp: speed-dependent steering calculations.
-- selftest.cpp: calculation and configuration parser checks.
-- build.ps1: the single build script / единственный скрипт сборки.
-- exports.def, cab_steering_assist.ini: DLL exports and default configuration.
-- vendor/: dependencies with their original copyright and license notices.
+**Cab Steering Assist позволяет подруливать клавиатурой при активном обзоре
+мышью.** У меня обзор назначен на ПКМ: пока держу её, могу смотреть по сторонам
+и поворачивать руль кнопками. Отпускаю — снова рулю мышью с получившегося
+положения. Если назначить обзор в игре на другую кнопку, плагин будет работать с ней.
 
-## License / Лицензии
+Кнопки **«Поворот налево» и «Поворот направо» настраиваются внутри ETS2**.
+Скорость подруливания задаётся отдельно в INI: на большой скорости коррекции
+можно сделать мягче.
 
-Project: MIT, LICENSE.txt. MinHook: MINHOOK-LICENSE.txt.
-SCS SDK: SCS-SDK-LICENSE.txt. Original third-party attribution is preserved.
+Проверено на **ETS2 1.62.3.3, Windows x64, в одиночной игре**. Поддерживаемый
+хеш EXE указан в полной инструкции.
 
-This package contains no Git history, profiles, logs, saves or local backups.
-Пакет не содержит истории Git, профилей, журналов, сохранений и резервных копий.
+[Скачать](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest) · [Установка и настройки](README.ru.md)
