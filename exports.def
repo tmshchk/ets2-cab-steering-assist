@@ -1,0 +1,4 @@
+LIBRARY cab_steering_assist
+EXPORTS
+scs_telemetry_init
+scs_telemetry_shutdown
