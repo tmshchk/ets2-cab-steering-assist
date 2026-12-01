@@ -68,7 +68,7 @@ void paint(HDC dc){
         return;
     }
     fill(dc,rect(0,0,Width,Height),RGB(20,24,31),22);
-    text(dc,L"Cab Steering Assist · 1.0 dev",28,20,840,40,28,white,FW_SEMIBOLD);
+    text(dc,L"Cab Steering Assist · 1.0",28,20,840,40,28,white,FW_SEMIBOLD);
     text(dc,i18n::tr(L"Выберите способ руления · игра на паузе · F8 / Esc — закрыть",L"Choose your steering mode · game paused · F8 / Esc to close"),28,65,880,28,16,muted);
     for(int card=0;card<2;++card){
         int x=card?492:28;
