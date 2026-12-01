@@ -1,5 +1,7 @@
 # Cab Steering Assist for ETS2
 
+> **1.0 development branch / Ветка разработки 1.0:** experimental control modes and F8 menu. See [DEVELOPMENT.md](DEVELOPMENT.md). Stable release: [v0.5.0](https://github.com/tmshchk/ets2-cab-steering-assist/releases/tag/v0.5.0).
+
 [![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
 
 **English** | [Русский](README.ru.md)

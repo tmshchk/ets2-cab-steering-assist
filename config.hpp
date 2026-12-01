@@ -5,7 +5,9 @@
 #include <cstdlib>
 #include <cmath>
 namespace settings {
+enum class Mode {mouse,keyboard};
 struct Config {
+    Mode mode=Mode::mouse;
     bool active=true;
     bool game_bindings=true;
     int left=VK_OEM_4,right=VK_OEM_6;
@@ -28,9 +30,13 @@ inline bool number(const wchar_t* text,float min,float max,float& out){
     if(end==text||!end||*end||!std::isfinite(value)||value<min||value>max)return false;
     out=value;return true;
 }
-inline bool operator==(const Config& a,const Config& b){return a.active==b.active&&a.game_bindings==b.game_bindings&&a.left==b.left&&a.right==b.right&&a.low_rate==b.low_rate&&a.high_rate==b.high_rate&&a.high_speed_kmh==b.high_speed_kmh;}
+inline bool operator==(const Config& a,const Config& b){return a.mode==b.mode&&a.active==b.active&&a.game_bindings==b.game_bindings&&a.left==b.left&&a.right==b.right&&a.low_rate==b.low_rate&&a.high_rate==b.high_rate&&a.high_speed_kmh==b.high_speed_kmh;}
 inline bool load(const wchar_t* path,Config& out){
     Config c;wchar_t value[80];
+    GetPrivateProfileStringW(L"steering",L"mode",L"mouse",value,80,path);
+    if(!wcscmp(value,L"mouse"))c.mode=Mode::mouse;
+    else if(!wcscmp(value,L"keyboard"))c.mode=Mode::keyboard;
+    else return false;
     GetPrivateProfileStringW(L"steering",L"enabled",L"1",value,80,path);
     if(wcscmp(value,L"0")&&wcscmp(value,L"1"))return false;c.active=value[0]==L'1';
     GetPrivateProfileStringW(L"steering",L"input_source",L"game",value,80,path);
