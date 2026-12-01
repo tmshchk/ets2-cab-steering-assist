@@ -1,8 +1,10 @@
 #include <windows.h>
 #include "steering.hpp"
 #include "config.hpp"
+#include "native_input.hpp"
 #include <cstdio>
 #include <limits>
+#include <vector>
 int main(){
     using steering_math::advance;
     int failures=0;
@@ -35,5 +37,33 @@ int main(){
     check(!advance(0,1,0.01,0.7f,0).valid);
     // Independently captured while real camrotate.state == 2.
     check(std::fabs(advance(-0.021038493141531944f,0,0.01,0.7f).target-(-0.005445900838822126f))<0.000001f);
+    // Taking the wheel must preserve the present angle even with a non-linear curve.
+    for(float curve:{0.f,0.7f,2.f,20.f})for(float target:{-1.f,-0.5f,-0.0054459f,0.f,0.25f,1.f}){
+        auto seed=steering_math::from_target(target,curve);
+        auto held=advance(seed.accumulator,0,0,curve);
+        check(seed.valid&&held.valid&&std::fabs(held.target-target)<0.00001f);
+    }
+    check(!steering_math::from_target(std::numeric_limits<float>::quiet_NaN(),0.7f).valid);
+    check(!steering_math::from_target(1.1f,0.7f).valid);
+    check(!steering_math::from_target(0.f,-1.f).valid);
+    wchar_t temporary[MAX_PATH],path[MAX_PATH];
+    check(GetTempPathW(MAX_PATH,temporary)>0&&GetTempFileNameW(temporary,L"csa",0,path));
+    settings::Config cfg;
+    check(settings::load(path,cfg)&&cfg.mode==settings::Mode::mouse);
+    check(WritePrivateProfileStringW(L"steering",L"mode",L"keyboard",path)&&settings::load(path,cfg)&&cfg.mode==settings::Mode::keyboard);
+    check(WritePrivateProfileStringW(L"steering",L"mode",L"invalid",path)&&!settings::load(path,cfg));
+    check(cfg.mode==settings::Mode::keyboard); // Failed reload preserves the last valid choice.
+    DeleteFileW(path);
+    // A borrowed steering mode must unwind without changing pedals or shared mixes.
+    std::vector<uint64_t> controller((0x1ec48+7)/8,0);
+    auto address=reinterpret_cast<uintptr_t>(controller.data());
+    auto byte=[&](size_t offset)->unsigned char&{return *reinterpret_cast<unsigned char*>(address+offset);};
+    auto ptr=[&](size_t offset)->uintptr_t&{return *reinterpret_cast<uintptr_t*>(address+offset);};
+    byte(0x1d88)=1;byte(0x1d89)=0;byte(0x1d8a)=17;ptr(0x1e6d8)=123;ptr(0x1ec40)=456;
+    const auto untouched=controller;
+    {native_input::MouseScope grab(address,true);check(byte(0x1d88)==0&&byte(0x1d89)==1&&ptr(0x1e6d8)==0&&ptr(0x1ec40)==0);}
+    check(controller==untouched);
+    try {native_input::MouseScope grab(address,false);check(ptr(0x1ec40)==456);throw 1;}catch(int){}
+    check(controller==untouched);
     printf("native math: %d failures\n",failures);return failures?1:0;
 }

@@ -20,3 +20,5 @@ newly compiled binaries with relative paths.
 The plugin supports only the executable hash listed in [README.en.md](README.en.md).
 
 Licenses: [project](LICENSE.txt), [MinHook](MINHOOK-LICENSE.txt), [SCS SDK](SCS-SDK-LICENSE.txt).
+
+For the 1.0 menu, run `./build.ps1 -UiChecks` to exercise the DX11 WARP renderer and generate English/Russian previews. See [developer notes](DEVELOPMENT.md).

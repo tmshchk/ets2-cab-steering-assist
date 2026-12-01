@@ -7,3 +7,5 @@
 *.dll
 *.sii
 .DS_Store
+
+*-preview.bmp
