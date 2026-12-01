@@ -1,5 +1,7 @@
 # Cab Steering Assist for ETS2
 
+[![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
+
 **English** | [Русский](README.ru.md)
 
 Keyboard steering while using mouse look in Euro Truck Simulator 2.
@@ -116,3 +118,17 @@ actions were found. Start testing while parked, then try a low-speed maneuver.
 [MIT](LICENSE.txt). Dependency licenses: [MinHook](MINHOOK-LICENSE.txt), [SCS SDK](SCS-SDK-LICENSE.txt).
 Ready-to-install builds are available from Releases. To compile the plugin, see [BUILDING.md](BUILDING.md).
 This is an unofficial project, not affiliated with SCS Software.
+
+## ☕ Fuel the Development
+
+My truck runs on diesel, but I run on coffee.
+
+All my mods and plugins are free and always will be. If you enjoy my work, consider buying me a virtual coffee on Patreon.
+
+- $1 — A Little Thank You
+- $5 — Buy Me a Coffee
+- $10 — Coffee & Cookies
+
+**[Support me on Patreon](https://www.patreon.com/cw/ingword)**
+
+No paywalls. Just coffee, code, and trucks. 🚛

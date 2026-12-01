@@ -1,5 +1,7 @@
 # Cab Steering Assist для ETS2
 
+[![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
+
 [English](README.en.md) | **Русский**
 
 Подруливание клавиатурой во время обзора мышью в Euro Truck Simulator 2.
@@ -122,3 +124,17 @@ high_speed_kmh=60
 [MIT](LICENSE.txt). Лицензии зависимостей: [MinHook](MINHOOK-LICENSE.txt), [SCS SDK](SCS-SDK-LICENSE.txt).
 Готовый плагин доступен в Releases. Сборка из исходников описана в [BUILDING.ru.md](BUILDING.ru.md).
 Неофициальный проект, не связанный с SCS Software.
+
+## ☕ Топливо для разработки
+
+Мой грузовик ездит на дизеле, а я — на кофе.
+
+Все мои моды и плагины полностью бесплатные и всегда такими останутся. Если вам нравится моя работа, можете угостить меня виртуальным кофе на Patreon. Это исключительно добровольная финансовая поддержка автора.
+
+- $1 — Небольшое спасибо
+- $5 — Угостить кофе
+- $10 — Кофе с печеньем
+
+**[Поддержать автора на Patreon](https://www.patreon.com/cw/ingword)**
+
+Никакого платного доступа. Только кофе, код и грузовики. 🚛

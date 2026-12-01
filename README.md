@@ -1,10 +1,14 @@
 # Cab Steering Assist
 
+[![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
+
 **Euro Truck Simulator 2 · Windows x64 · v0.5.0**
 
 [English](README.en.md) | [Русский](README.ru.md)
 
 ## English
+
+All my mods and plugins are free and always will be. [Patreon](https://www.patreon.com/cw/ingword) is for voluntary support only.
 
 I play ETS2 with a keyboard and mouse, using the mouse to steer. Holding the
 cab's look button freezes steering, which is inconvenient at junctions and
@@ -26,6 +30,8 @@ hash listed in the full instructions is supported.
 [Download](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest) · [Installation and settings](README.en.md)
 
 ## Русский
+
+Все мои моды и плагины бесплатны и всегда такими останутся. [Patreon](https://www.patreon.com/cw/ingword) — только добровольная поддержка автора.
 
 Я играю в ETS2 с клавиатуры и мыши: мышью поворачиваю руль. Когда зажимаю кнопку
 обзора из кабины, руление блокируется. На перекрёстках и кольцевом движении это
