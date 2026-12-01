@@ -1,8 +1,8 @@
-# Cab Steering Assist 1.0.0
+# ETS2 Mouse & Keyboard Steering 1.0.0
 
 ## English
 
-Cab Steering Assist 1.0 adds a second steering mode and an in-game F8 settings menu.
+ETS2 Mouse & Keyboard Steering 1.0 adds a second steering mode and an in-game F8 settings menu.
 
 **Important: configure ETS2 first, then select the matching mode in the plugin.** The F8 menu does not change the game's control-device setting.
 
@@ -23,7 +23,7 @@ Cab Steering Assist 1.0 adds a second steering mode and an in-game F8 settings m
 
 ### Download and update
 
-Download **Cab-Steering-Assist-v1.0.0-win64.zip** below. Completely close ETS2 and extract the DLL/INI into `<ETS2 installation>/bin/win_x64/plugins/`.
+Download **ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip** below. Completely close ETS2 and extract the DLL/INI into `<ETS2 installation>/bin/win_x64/plugins/`.
 
 When updating from 0.5, replace the DLL and **keep your existing INI** to preserve your rates. A missing `mode` key defaults to `mouse`, keeping the old behavior. First choose Keyboard or Keyboard + mouse steering in ETS2, then return to the drive and select the matching F8 card.
 
@@ -33,7 +33,7 @@ Tested in single-player on Windows x64, DirectX 11, **ETS2 1.62.3.3**, with the 
 
 ## Русский
 
-Cab Steering Assist 1.0 добавляет второй режим руления и игровое меню настроек по F8.
+ETS2 Mouse & Keyboard Steering 1.0 добавляет второй режим руления и игровое меню настроек по F8.
 
 **Важно: сначала выберите тип управления в самой ETS2, затем соответствующий режим в плагине.** Меню F8 не переключает игровое устройство управления.
 
@@ -54,7 +54,7 @@ Cab Steering Assist 1.0 добавляет второй режим рулени�
 
 ### Скачать и обновить
 
-Скачайте **Cab-Steering-Assist-v1.0.0-win64.zip** ниже. Полностью закройте ETS2 и распакуйте DLL/INI в `<папка установки ETS2>/bin/win_x64/plugins/`.
+Скачайте **ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip** ниже. Полностью закройте ETS2 и распакуйте DLL/INI в `<папка установки ETS2>/bin/win_x64/plugins/`.
 
 При обновлении с 0.5 замените DLL, а **свой INI сохраните**, чтобы оставить скорости подруливания. Если `mode` отсутствует, используется `mouse` — прежнее поведение. Сначала выберите в ETS2 клавиатуру или клавиатуру с мышью для руления, затем вернитесь в поездку и выберите соответствующую карточку F8.
 

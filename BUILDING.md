@@ -1,4 +1,4 @@
-# Build Cab Steering Assist
+# Build ETS2 Mouse & Keyboard Steering
 
 **English** | [Русский](BUILDING.ru.md)
 

@@ -1,4 +1,4 @@
-# Сборка Cab Steering Assist
+# Сборка ETS2 Mouse & Keyboard Steering
 
 [English](BUILDING.md) | **Русский**
 
