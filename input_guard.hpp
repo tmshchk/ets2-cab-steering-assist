@@ -6,7 +6,7 @@ bool blocks(UINT message){
         ||message==WM_KEYDOWN||message==WM_KEYUP||message==WM_CHAR;
 }
 LRESULT CALLBACK procedure(HWND hwnd,UINT message,WPARAM wp,LPARAM lp){
-    if(ui::key_screen!=ui::Screen::hidden&&blocks(message)){
+    if(ui::blocks_input(ui::key_screen.load())&&blocks(message)){
         if(message==WM_INPUT)return DefWindowProcW(hwnd,message,wp,lp);
         return 0;
     }

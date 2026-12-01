@@ -126,7 +126,8 @@ void draw(IDXGISwapChain* chain,bool test=false){
     float x=(buffer_desc.Width-width)/2,y=(buffer_desc.Height-height)/2;
     if(ui::canvas_width!=buffer_desc.Width||ui::canvas_height!=buffer_desc.Height){ui::cursor_x=buffer_desc.Width/2.0f;ui::cursor_y=buffer_desc.Height/2.0f;}
     ui::canvas_width=buffer_desc.Width;ui::canvas_height=buffer_desc.Height;ui::panel_x=x;ui::panel_y=y;ui::panel_scale=factor;
-    float values[]={x,y,width,height,ui::cursor_x.load(),ui::cursor_y.load(),1.0f,0.6f};
+    bool menu=ui::blocks_input(model.screen);
+    float values[]={x,y,width,height,ui::cursor_x.load(),ui::cursor_y.load(),menu?1.0f:0.0f,menu?0.6f:0.0f};
     D3D11_MAPPED_SUBRESOURCE mapped{};
     if(!check(context->Map(constants,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),4))return;
     memcpy(mapped.pData,values,sizeof(values));context->Unmap(constants,0);

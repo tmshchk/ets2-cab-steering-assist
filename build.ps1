@@ -19,12 +19,16 @@ if($LASTEXITCODE -ne 0){throw 'Selftest build failed'}
 & (Join-Path $out 'selftest.exe')
 if($LASTEXITCODE -ne 0){throw 'Tests failed'}
 if($UiChecks){
+    & $compiler --target=x86_64-w64-windows-gnu -std=c++17 -O2 -Wall -Wextra -Werror $pathMap -static-libgcc -static-libstdc++ "-I$PSScriptRoot\vendor\scs-sdk\include" (Join-Path $PSScriptRoot 'menu_input_test.cpp') @objects -luser32 -lgdi32 -lbcrypt -ld3d11 -ldxgi -ld3dcompiler -ldxguid -o (Join-Path $out 'menu_input_test.exe')
+    if($LASTEXITCODE -ne 0){throw 'Menu input test build failed'}
     & $compiler --target=x86_64-w64-windows-gnu -std=c++17 -O2 -Wall -Wextra -Werror $pathMap -static-libgcc -static-libstdc++ (Join-Path $PSScriptRoot 'gpu_test.cpp') @objects -luser32 -lgdi32 -ld3d11 -ldxgi -ld3dcompiler -ldxguid -o (Join-Path $out 'gpu_test.exe')
     if($LASTEXITCODE -ne 0){throw 'GPU test build failed'}
     & $compiler --target=x86_64-w64-windows-gnu -std=c++17 -O2 -Wall -Wextra -Werror $pathMap -static-libgcc -static-libstdc++ (Join-Path $PSScriptRoot 'render_preview.cpp') -luser32 -lgdi32 -o (Join-Path $out 'render_preview.exe')
     if($LASTEXITCODE -ne 0){throw 'Preview build failed'}
     Push-Location $out
     try {
+        & ./menu_input_test.exe
+        if($LASTEXITCODE -ne 0){throw 'Menu input checks failed'}
         & ./gpu_test.exe
         if($LASTEXITCODE -ne 0){throw 'GPU checks failed'}
         & ./render_preview.exe

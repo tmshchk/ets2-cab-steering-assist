@@ -2,10 +2,12 @@
 #include <atomic>
 #include <mutex>
 #include <string>
+#include <cmath>
 #include "i18n.hpp"
 
 namespace ui {
-enum class Screen {hidden,menu};
+enum class Screen {hidden,menu,notice};
+constexpr bool blocks_input(Screen screen){return screen==Screen::menu;}
 constexpr unsigned Toggle=1,Confirm=2,Cancel=4;
 constexpr int Width=960,Height=590;
 struct Model {Screen screen=Screen::hidden;HWND game=nullptr;bool mouse_mode=true;std::wstring status;};
@@ -27,8 +29,8 @@ Model model(){std::lock_guard<std::mutex> guard(mutex);return current;}
 bool foreground(){DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);return pid==GetCurrentProcessId();}
 bool inside(int x,int y,int rx,int ry,int w,int h){return x>=rx&&x<rx+w&&y>=ry&&y<ry+h;}
 void click(int x,int y){
-    if(inside(x,y,28,112,440,326))choice=0;
-    else if(inside(x,y,492,112,440,326))choice=1;
+    if(inside(x,y,28,112,440,346))choice=0;
+    else if(inside(x,y,492,112,440,346))choice=1;
     else if(inside(x,y,330,514,300,46))commands.fetch_or(Confirm);
 }
 RECT rect(int x,int y,int w,int h){return {int(x*scale),int(y*scale),int((x+w)*scale),int((y+h)*scale)};}
@@ -41,6 +43,14 @@ void text(HDC dc,const std::wstring& value,int x,int y,int w,int h,int size,COLO
     auto font=CreateFontW(-int(size*scale),0,0,0,weight,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH,L"Segoe UI");
     auto old=SelectObject(dc,font);SetTextColor(dc,color);SetBkMode(dc,TRANSPARENT);auto r=rect(x,y,w,h);DrawTextW(dc,value.c_str(),-1,&r,format);SelectObject(dc,old);DeleteObject(font);
 }
+int paragraph(HDC dc,const wchar_t* value,int x,int y,int width,COLORREF color){
+    auto font=CreateFontW(-int(17*scale),0,0,0,FW_NORMAL,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH,L"Segoe UI");
+    auto old=SelectObject(dc,font);SetTextColor(dc,color);SetBkMode(dc,TRANSPARENT);
+    auto r=rect(x,y,width,0);DrawTextW(dc,value,-1,&r,DT_LEFT|DT_WORDBREAK|DT_CALCRECT);
+    DrawTextW(dc,value,-1,&r,DT_LEFT|DT_WORDBREAK);
+    SelectObject(dc,old);DeleteObject(font);
+    return y+int(std::ceil((r.bottom-r.top)/scale))+14;
+}
 void mouse_icon(HDC dc,int x,int y,COLORREF color){
     fill(dc,rect(x,y,50,72),color,30);fill(dc,rect(x+3,y+3,44,66),RGB(30,36,46),27);
     fill(dc,rect(x+24,y+3,2,28),color);fill(dc,rect(x+4,y+29,42,2),color);fill(dc,rect(x+22,y+10,6,12),color,3);
@@ -52,20 +62,26 @@ void keyboard_icon(HDC dc,int x,int y,COLORREF color){
 void paint(HDC dc){
     auto m=model();unsigned selected=choice.load();
     const auto white=RGB(240,243,248),muted=RGB(158,169,186),amber=RGB(244,182,92);
+    if(m.screen==Screen::notice){
+        fill(dc,rect(0,480,Width,80),RGB(30,36,46),14);
+        text(dc,m.status,24,490,Width-48,60,18,white,FW_NORMAL,DT_CENTER|DT_VCENTER|DT_WORDBREAK);
+        return;
+    }
     fill(dc,rect(0,0,Width,Height),RGB(20,24,31),22);
     text(dc,L"Cab Steering Assist · 1.0 dev",28,20,840,40,28,white,FW_SEMIBOLD);
-    text(dc,i18n::tr(L"Выберите способ руления · F8 / Esc — закрыть",L"Choose your steering mode · F8 / Esc to close"),28,65,880,28,16,muted);
+    text(dc,i18n::tr(L"Выберите способ руления · игра на паузе · F8 / Esc — закрыть",L"Choose your steering mode · game paused · F8 / Esc to close"),28,65,880,28,16,muted);
     for(int card=0;card<2;++card){
         int x=card?492:28;
-        fill(dc,rect(x,112,440,326),selected==unsigned(card)?amber:RGB(54,63,78),15);
-        fill(dc,rect(x+2,114,436,322),RGB(30,36,46),13);
+        fill(dc,rect(x,112,440,346),selected==unsigned(card)?amber:RGB(54,63,78),15);
+        fill(dc,rect(x+2,114,436,342),RGB(30,36,46),13);
         mouse_icon(dc,x+105,139,card?muted:amber);keyboard_icon(dc,x+225,145,card?amber:muted);
         text(dc,L"↔",x+170,150,45,38,28,white,FW_SEMIBOLD,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
         text(dc,card?i18n::tr(L"Руль — клавиатура",L"Keyboard steering"):i18n::tr(L"Руль — мышь",L"Mouse steering"),x+22,227,396,35,24,white,FW_SEMIBOLD);
-        text(dc,card?i18n::tr(L"Без кнопки: мышь осматривает кабину.\nУдерживайте кнопку обзора, чтобы рулить мышью.\nОтпустите — штатное автоцентрирование.",L"Mouse looks around by default.\nHold the cab-look action to steer with the mouse.\nRelease for native keyboard auto-centering."):i18n::tr(L"Мышь рулит по умолчанию.\nУдерживайте кнопку обзора, чтобы осмотреться и подруливать клавишами.",L"Mouse steers by default.\nHold the cab-look action to look around and make keyboard steering corrections."),x+22,271,396,92,17,muted,FW_NORMAL,DT_LEFT|DT_WORDBREAK);
-        text(dc,card?i18n::tr(L"В игре: управление клавиатурой",L"In game: keyboard control mode"):i18n::tr(L"В игре: управление мышью",L"In game: mouse steering mode"),x+22,389,396,27,15,selected==unsigned(card)?amber:muted);
+        int y=paragraph(dc,card?i18n::tr(L"Без кнопки: мышь осматривает кабину.",L"Mouse looks around by default."):i18n::tr(L"Мышь рулит по умолчанию.",L"Mouse steers by default."),x+22,271,396,muted);
+        y=paragraph(dc,card?i18n::tr(L"Удерживайте кнопку обзора, чтобы рулить мышью.",L"Hold the cab-look action to steer with the mouse."):i18n::tr(L"Удерживайте кнопку обзора, чтобы осмотреться и подруливать клавишами.",L"Hold the cab-look action to look around and make keyboard steering corrections."),x+22,y,396,muted);
+        if(card)paragraph(dc,i18n::tr(L"Отпустите — штатное автоцентрирование.",L"Release for native auto-centering."),x+22,y,396,muted);
+        text(dc,card?i18n::tr(L"В игре: управление клавиатурой",L"In game: keyboard control mode"):i18n::tr(L"В игре: управление мышью",L"In game: mouse steering mode"),x+22,419,396,27,15,selected==unsigned(card)?amber:muted);
     }
-    text(dc,i18n::tr(L"Кнопка: «Обзор в кабине» из настроек игры; название пока недоступно.",L"Button: the game's cab-look binding; its key label is not available yet."),28,448,904,24,15,muted);
     text(dc,m.status,28,477,904,24,15,amber,FW_NORMAL,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
     fill(dc,rect(330,514,300,46),amber,12);
     text(dc,i18n::tr(L"Применить",L"Apply"),330,514,300,46,18,RGB(20,24,31),FW_SEMIBOLD,DT_CENTER|DT_VCENTER|DT_SINGLELINE);

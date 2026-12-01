@@ -2,6 +2,15 @@
 #include <cstdint>
 
 namespace native_input {
+class MouseDeltaScope {
+    uintptr_t& input;
+    const uintptr_t saved;
+public:
+    explicit MouseDeltaScope(uintptr_t self):input(*reinterpret_cast<uintptr_t*>(self+0x1ec40)),saved(input){input=0;}
+    ~MouseDeltaScope(){input=saved;}
+    MouseDeltaScope(const MouseDeltaScope&)=delete;
+    MouseDeltaScope& operator=(const MouseDeltaScope&)=delete;
+};
 // Stack lifetime only: never leave the controller in a borrowed input mode.
 // The caller must validate the executable and controller layout first.
 class MouseScope {

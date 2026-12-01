@@ -25,6 +25,8 @@ CameraUpdate original_camera=nullptr;
 std::atomic<ULONGLONG> last_cab_frame{0};
 unsigned long long camera_calls=0,camera_blocked=0,mouse_frames=0;
 bool mouse_grabbed=false;
+bool camera_menu_latch=false,steering_menu_latch=false;
+ULONGLONG notice_until=0;
 unsigned char detected_mouse=255,detected_digital=255;
 std::atomic_bool enabled{false},running{false},speed_valid{false};
 std::atomic<float> speed{0};
@@ -118,11 +120,15 @@ bool game_button(uint64_t token,bool& pressed){
     return false;
 }
 bool live_input(){
-    return enabled&&config.active&&view.screen==ui::Screen::hidden&&running&&speed_valid&&std::isfinite(speed.load())&&
+    return enabled&&config.active&&!ui::blocks_input(view.screen)&&running&&speed_valid&&std::isfinite(speed.load())&&
         GetTickCount64()-last_frame.load()<250&&focused();
 }
 void camera_update(void* self,float seconds){
     ++camera_calls;
+    // The game polls camera input independently of its window messages.
+    // Also discard the first camera sample after closing to avoid a cursor jump.
+    if(ui::blocks_input(view.screen)){camera_menu_latch=true;++camera_blocked;return;}
+    if(camera_menu_latch){camera_menu_latch=false;return;}
     const auto at=reinterpret_cast<uintptr_t>(self);
     uint64_t name=0;unsigned char active=0;
     const bool cabin=read(at+0x158,name)&&name==0x3e77f31a2b9bULL&&read(at+0x144,active)&&active==1;
@@ -136,6 +142,7 @@ void camera_update(void* self,float seconds){
 }
 void update(void* self){
     ++calls;
+    if(ui::blocks_input(view.screen)){steering_menu_latch=true;previous={};mouse_grabbed=false;return;}
     const auto address=reinterpret_cast<uintptr_t>(self);
     LARGE_INTEGER now{};QueryPerformanceCounter(&now);
     double dt=previous.QuadPart&&frequency.QuadPart?double(now.QuadPart-previous.QuadPart)/double(frequency.QuadPart):0;
@@ -149,6 +156,10 @@ void update(void* self){
     last_structure=structure;
     detected_mouse=structure?mouse_mode:255;
     if(!read(address+0x1d88,detected_digital))detected_digital=255;
+    if(steering_menu_latch){
+        steering_menu_latch=false;
+        if(structure){native_input::MouseDeltaScope discard(address);original(self);return;}
+    }
     if(config.mode==settings::Mode::keyboard){
         const bool grab=structure&&mouse_mode==0&&detected_digital==1&&camera_state==2&&
             GetTickCount64()-last_cab_frame.load()<250&&live_input();
@@ -190,7 +201,7 @@ void update(void* self){
     }
     previous_look=look;
     const auto tick=GetTickCount64();
-    bool allowed=enabled&&config.active&&view.screen==ui::Screen::hidden&&look&&direction&&running&&speed_valid&&std::isfinite(speed.load())&&
+    bool allowed=enabled&&config.active&&!ui::blocks_input(view.screen)&&look&&direction&&running&&speed_valid&&std::isfinite(speed.load())&&
         tick-last_frame.load()<250&&focused();
     if(allowed){
         float curve=0;
@@ -216,22 +227,29 @@ SCSAPI_VOID channel(const scs_string_t,const scs_u32_t,const scs_value_t* value,
 }
 void menu_tick(){
     const unsigned actions=ui::commands.exchange(0);
+    const auto now=GetTickCount64();
+    if(view.screen==ui::Screen::notice&&now>=notice_until)view.screen=ui::Screen::hidden;
+    auto notify=[&](const wchar_t* message){view.screen=ui::Screen::notice;view.game=GetForegroundWindow();view.status=message;notice_until=now+5000;};
     if((actions&ui::Cancel)||!focused()){
         view.screen=ui::Screen::hidden;
     }else if(actions&ui::Toggle){
         if(view.screen==ui::Screen::menu)view.screen=ui::Screen::hidden;
-        else if(ui::hook_ready&&gfx::enabled&&running&&speed_valid&&std::isfinite(speed.load())&&std::fabs(speed.load())<0.05f){
+        else if(ui::hook_ready&&gfx::enabled&&running&&speed_valid&&std::isfinite(speed.load())){
             if(runtime::acquire_pause()){
                 view.game=GetForegroundWindow();
                 if(input_guard::attach(view.game)){
                     view.screen=ui::Screen::menu;view.status.clear();ui::choice=config.mode==settings::Mode::keyboard?1:0;
+                    camera_menu_latch=true;steering_menu_latch=true;
                     ui::cursor_x=ui::canvas_width.load()/2.f;ui::cursor_y=ui::canvas_height.load()/2.f;
-                }else{runtime::release_pause();note("Menu input guard failed; menu remains closed");}
-            }else note("Menu pause could not be acquired; menu remains closed");
-        }else note("F8 menu requires a stopped truck and active simulation");
+                }else{runtime::release_pause();notify(i18n::tr(L"Не удалось открыть меню настроек. Повторите F8.",L"Could not open settings. Press F8 to retry."));note("Menu input guard failed");}
+            }else{notify(i18n::tr(L"Не удалось поставить игру на паузу. Остановите грузовик и повторите F8.",L"Could not pause the game. Stop the truck and press F8 again."));note("Menu pause could not be acquired");}
+        }else{
+            notify(i18n::tr(L"Настройки доступны во время поездки. Вернитесь в кабину и нажмите F8.",L"Settings are available during a drive. Return to the cab and press F8."));
+            note("F8 menu requires active simulation and initialized input/rendering");
+        }
     }
     if(view.screen==ui::Screen::menu){
-        if(!runtime::owns_pause()){view.screen=ui::Screen::hidden;note("Menu closed: pause ownership lost");}
+        if(!runtime::owns_pause()){notify(i18n::tr(L"Меню закрыто: пауза игры недоступна.",L"Settings closed: the game pause is unavailable."));note("Menu closed: pause ownership lost");}
         else if(actions&ui::Confirm){
             const auto selected=ui::choice.load()==1?settings::Mode::keyboard:settings::Mode::mouse;
             if(WritePrivateProfileStringW(L"steering",L"mode",selected==settings::Mode::keyboard?L"keyboard":L"mouse",ini_path)){
@@ -243,7 +261,7 @@ void menu_tick(){
             }else view.status=i18n::tr(L"Не удалось записать INI. Выбор не применён.",L"Could not write the INI. Selection was not applied.");
         }
     }
-    if(view.screen==ui::Screen::hidden){runtime::release_pause();input_guard::detach();}
+    if(!ui::blocks_input(view.screen)){runtime::release_pause();input_guard::detach();}
     view.mouse_mode=detected_mouse==1;ui::publish(view);
 }
 SCSAPI_VOID event(const scs_event_t id,const void*,const scs_context_t){

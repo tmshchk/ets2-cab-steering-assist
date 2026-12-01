@@ -18,5 +18,7 @@ int main(){
     ui::Model m;m.screen=ui::Screen::menu;ui::publish(m);
     i18n::russian=true;ui::choice=0;if(!save(L"menu-ru-preview.bmp"))return 1;
     i18n::russian=false;ui::choice=1;if(!save(L"menu-en-preview.bmp"))return 1;
+    m.screen=ui::Screen::notice;m.status=L"Could not pause the game. Stop the truck and press F8 again.";ui::publish(m);
+    if(!save(L"notice-preview.bmp"))return 1;
     puts("Rendered both language previews.");return 0;
 }

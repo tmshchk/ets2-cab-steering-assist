@@ -46,9 +46,19 @@ void test_gpu(){
         for(unsigned x=0;x<desc.Width;++x){row[x*4]=source[x*4+2];row[x*4+1]=source[x*4+1];row[x*4+2]=source[x*4];row[x*4+3]=source[x*4+3];}
         fwrite(row.data(),row.size(),1,image);
     }fclose(image);probe.context->Unmap(staging.p,0);
+    // Error notices must not dim gameplay or draw the menu cursor.
+    probe.context->ClearRenderTargetView(target.p,background);
+    m.screen=ui::Screen::notice;m.status=L"Stop the truck and press F8 again.";ui::publish(m);gfx::last_paint=0;
+    gfx::draw(probe.chain,true);assert(gfx::frames==frames+2);
+    probe.context->CopyResource(staging.p,backbuffer.p);
+    assert(SUCCEEDED(probe.context->Map(staging.p,0,D3D11_MAP_READ,0,&mapped)));
+    first=static_cast<unsigned char*>(mapped.pData);
+    assert(first[0]>=50&&first[0]<=52&&first[1]>=75&&first[1]<=78&&first[2]>=101&&first[2]<=103);
+    probe.context->Unmap(staging.p,0);
+    m.screen=ui::Screen::menu;ui::publish(m);gfx::last_paint=0;
     probe.context->OMSetRenderTargets(0,nullptr,nullptr);gfx::release(restored.p);gfx::release(target.p);gfx::release(backbuffer.p);
     assert(SUCCEEDED(probe.chain->ResizeBuffers(0,1024,768,DXGI_FORMAT_UNKNOWN,0)));
-    gfx::draw(probe.chain,true);assert(gfx::frames==frames+2);
+    gfx::draw(probe.chain,true);assert(gfx::frames==frames+3);
     assert(gfx::start());assert(gfx::installed);probe.chain->Present(0,DXGI_PRESENT_TEST);gfx::stop();ui::publish({});
     puts("PASS: real DX11 WARP rendering/readback, state restoration, ResizeBuffers, Present hook, hidden windows only");
 }
