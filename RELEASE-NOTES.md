@@ -1,64 +1,20 @@
-# ETS2 Mouse & Keyboard Steering 1.0.0
+# ETS2 Mouse & Keyboard Steering 1.0.1
 
 ## English
 
-ETS2 Mouse & Keyboard Steering 1.0 adds a second steering mode and an in-game F8 settings menu.
+Fixed an issue in Keyboard steering mode where activating mouse steering with the cab-look button (usually RMB) instantly centered the wheel. Mouse steering now starts from the current steering angle, including after steering with the keyboard or releasing and pressing the button again.
 
-**Important: configure ETS2 first, then select the matching mode in the plugin.** The F8 menu does not change the game's control-device setting.
+The fix has been confirmed in-game. Native auto-centering after releasing the button still follows the game settings.
 
-| ETS2 Controls setting | F8 selection | What it does |
-| --- | --- | --- |
-| Keyboard + mouse steering | Mouse steering | Mouse steers normally. Hold the cab-look action to look around and make keyboard steering corrections. |
-| Keyboard | Keyboard steering | Keyboard steers and mouse looks freely. Hold the cab-look action to steer with the mouse; release to return to keyboard steering and the game's own auto-centering, if enabled. |
-
-### What's new
-
-- **Keyboard steering mode:** hold the game's cab-look button to take the wheel with the mouse. Throttle and brake remain unchanged.
-- **Native auto-centering on release:** enable the centering option in ETS2 to have the wheel return to center in Keyboard steering mode.
-- **F8 menu:** choose between two cards and apply the mode. It opens while parked or driving with a game pause; camera and steering input are frozen in the menu.
-- **Clean handoff:** the first mouse sample after closing the menu is discarded to avoid a cursor-induced jump.
-- **Russian / English interface**, paragraph spacing, and visible messages if the menu cannot open.
-- **Mode saved in INI.** Existing keyboard correction rates remain configurable there; keys and the cab-look action are assigned inside ETS2.
-- **Updated bilingual README** with both modes, setup order, installation, INI explanations and restored images of the menu.
-
-### Download and update
-
-Download **ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip** below. Completely close ETS2 and extract the DLL/INI into `<ETS2 installation>/bin/win_x64/plugins/`.
-
-When updating from 0.5, replace the DLL and **keep your existing INI** to preserve your rates. A missing `mode` key defaults to `mouse`, keeping the old behavior. First choose Keyboard or Keyboard + mouse steering in ETS2, then return to the drive and select the matching F8 card.
-
-Tested in single-player on Windows x64, DirectX 11, **ETS2 1.62.3.3**, with the exact executable hash documented in the [README](https://github.com/tmshchk/ets2-cab-steering-assist#english). Other executable builds are rejected; multiplayer compatibility has not been verified. GitHub's automatic Source code archives contain source files, not a ready-to-install DLL.
-
----
+Download **ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip** below. Completely close ETS2, replace `cab_steering_assist.dll` in `<ETS2 installation>/bin/win_x64/plugins/`, and keep your existing INI settings.
 
 ## Русский
 
-ETS2 Mouse & Keyboard Steering 1.0 добавляет второй режим руления и игровое меню настроек по F8.
+Исправлена проблема в режиме «Руль — клавиатура»: включение управления мышью кнопкой обзора (обычно ПКМ) мгновенно центрировало руль. Теперь управление мышью продолжается с текущего угла поворота — в том числе после руления клавиатурой и при повторном нажатии кнопки.
 
-**Важно: сначала выберите тип управления в самой ETS2, затем соответствующий режим в плагине.** Меню F8 не переключает игровое устройство управления.
+Исправление проверено в игре. Штатное центрирование после отпускания кнопки по-прежнему зависит от настроек игры.
 
-| Настройка ETS2 | Карточка F8 | Как работает |
-| --- | --- | --- |
-| Клавиатура + мышь для руления | Руль — мышь | Обычно рулит мышь. При удержании кнопки обзора можно осматриваться мышью и подруливать клавишами. |
-| Клавиатура | Руль — клавиатура | Клавиатура рулит, мышь свободно осматривает кабину. Удержание кнопки обзора передаёт руль мыши; отпускание возвращает клавиатурное руление и штатное центрирование, если оно включено. |
-
-### Что изменилось
-
-- **Режим «Руль — клавиатура»:** удерживайте назначенную в игре кнопку обзора, чтобы временно рулить мышью. Газ и тормоз остаются отдельными.
-- **Штатное автоцентрирование после отпускания:** для возврата руля в центр включите настройку центрирования в игре.
-- **Меню F8:** две карточки и кнопка «Применить». Открывается на стоянке и на ходу, ставя игру на паузу; камера и руль в меню не получают ввод.
-- **Возврат к поездке без движения от курсора:** первый мышиный отсчёт после закрытия меню пропускается.
-- **Русский и английский интерфейс**, отступы между описаниями и сообщения об ошибке открытия меню.
-- **Режим сохраняется в INI.** Скорости подруливания клавишами по-прежнему настраиваются там; сами клавиши и кнопка обзора назначаются в ETS2.
-- **Обновлён единый двуязычный README:** оба режима, порядок настройки, установка, параметры INI и обработанные изображения меню.
-
-### Скачать и обновить
-
-Скачайте **ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip** ниже. Полностью закройте ETS2 и распакуйте DLL/INI в `<папка установки ETS2>/bin/win_x64/plugins/`.
-
-При обновлении с 0.5 замените DLL, а **свой INI сохраните**, чтобы оставить скорости подруливания. Если `mode` отсутствует, используется `mouse` — прежнее поведение. Сначала выберите в ETS2 клавиатуру или клавиатуру с мышью для руления, затем вернитесь в поездку и выберите соответствующую карточку F8.
-
-Проверено в одиночной игре: Windows x64, DirectX 11, **ETS2 1.62.3.3**, только указанный в [README](https://github.com/tmshchk/ets2-cab-steering-assist#русский) хеш EXE. Другие сборки отклоняются, совместимость с мультиплеером не проверена. Автоматические архивы Source code содержат исходники, а не готовую DLL.
+Скачайте **ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip** ниже. Полностью закройте ETS2, замените `cab_steering_assist.dll` в `<папка установки ETS2>/bin/win_x64/plugins/` и сохраните свой INI с настройками.
 
 ### ☕ Support My Work
 

@@ -1,5 +1,10 @@
 # Changelog / История изменений
 
+## 1.0.1 — 2026-12-02
+
+- Fixed keyboard-mode mouse takeover centering the wheel on every cab-look press. Seed the mouse accumulator from SDK effective steering (including digital-input interpolation), rather than controller +0x1e2c, which is a correction term. Invalid or unavailable effective steering leaves native keyboard control active.
+- Исправлен сброс руля в центр при нажатии кнопки обзора в режиме клавиатуры: начальный угол мыши берётся из фактического руления SDK с учётом плавного поворота клавиатурой, а не из служебной поправки +0x1e2c. При недоступном или некорректном значении сохраняется штатное управление клавиатурой.
+
 ## 1.0.0 — 2026-12-01
 
 ## English

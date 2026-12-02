@@ -4,7 +4,7 @@ Switch between steering and looking around with one button.
 
 [![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
 
-**Euro Truck Simulator 2 · Windows x64 · v1.0.0**
+**Euro Truck Simulator 2 · Windows x64 · v1.0.1**
 
 [English](#english) · [Русский](#русский) · [Download / Скачать](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest)
 
@@ -35,7 +35,7 @@ In mouse-steering mode, releasing a correction key keeps the resulting steering 
 
 ### Download and install
 
-1. Download **[ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.0/ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip)** from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). GitHub's automatic **Source code** archives are for building, not installation.
+1. Download **[ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.1/ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip)** from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). GitHub's automatic **Source code** archives are for building, not installation.
 2. Completely close ETS2. Extract `cab_steering_assist.dll` and `cab_steering_assist.ini` into `<ETS2 installation>/bin/win_x64/plugins/`. Create `plugins` if needed. This is the game installation, not the Documents mod folder.
 3. Start ETS2 and choose **Keyboard** or **Keyboard + mouse steering** in the game's Controls settings. Assign your steering and cab-look keys in the game.
 4. Return to the drive, press **F8**, select the matching card and click **Apply**.
@@ -134,7 +134,7 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 ### Скачать и установить
 
-1. Скачайте **[ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.0/ETS2-Mouse-Keyboard-Steering-v1.0.0-win64.zip)** из [релизов](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). Автоматические архивы GitHub **Source code** содержат исходники, а не готовую DLL.
+1. Скачайте **[ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.1/ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip)** из [релизов](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). Автоматические архивы GitHub **Source code** содержат исходники, а не готовую DLL.
 2. Полностью закройте ETS2. Распакуйте `cab_steering_assist.dll` и `cab_steering_assist.ini` в `<папка установки ETS2>/bin/win_x64/plugins/`. Если папки `plugins` нет, создайте её. Это папка установленной игры, а не каталог модов в «Документах».
 3. Запустите ETS2 и выберите в настройках игры **«Клавиатура»** или **«Клавиатура + мышь для руления»**. Там же назначьте клавиши руления и обзора.
 4. Вернитесь в поездку, нажмите **F8**, выберите соответствующую карточку и нажмите **«Применить»**.
