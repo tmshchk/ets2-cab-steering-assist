@@ -12,6 +12,7 @@
 #include "config.hpp"
 #include "overlay.hpp"
 #include "renderer.hpp"
+#include "builds.hpp"
 #include "runtime.hpp"
 #include "input_guard.hpp"
 #include "native_input.hpp"
@@ -71,9 +72,9 @@ void reload_config(){
 }
 bool verify(){
     image=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
-    wchar_t path[32768];DWORD n=GetModuleFileNameW(nullptr,path,32768);if(!n||n>=32768)return false;
+    wchar_t path[32768];DWORD n=GetModuleFileNameW(nullptr,path,32768);if(!n||n>=32768){note("EXE verification: cannot resolve executable path");return false;}
     HANDLE file=CreateFileW(path,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,0,nullptr);
-    if(file==INVALID_HANDLE_VALUE)return false;
+    if(file==INVALID_HANDLE_VALUE){note("EXE verification: cannot open executable");return false;}
     BCRYPT_ALG_HANDLE algorithm=nullptr;BCRYPT_HASH_HANDLE hash=nullptr;
     std::array<unsigned char,32> digest{};std::array<unsigned char,65536> buffer{};
     bool ok=BCryptOpenAlgorithmProvider(&algorithm,BCRYPT_SHA256_ALGORITHM,nullptr,0)>=0;
@@ -83,37 +84,53 @@ bool verify(){
     if(ok)ok=BCryptFinishHash(hash,digest.data(),DWORD(digest.size()),0)>=0;
     if(hash)BCryptDestroyHash(hash);if(algorithm)BCryptCloseAlgorithmProvider(algorithm,0);CloseHandle(file);
     char hex[65]{};for(unsigned i=0;i<32;++i)snprintf(hex+i*2,3,"%02x",digest[i]);
-    const std::array<unsigned char,16> expected={0x40,0x53,0x48,0x81,0xec,0x80,0,0,0,0x80,0xb9,0x89,0x1d,0,0,0};
+    builds::active=nullptr;
+    if(!ok){note("EXE verification: SHA-256 calculation failed");return false;}
+    char message[192]{};
+    snprintf(message,sizeof(message),"EXE SHA256: %s",hex);note(message);
+    const auto* profile=builds::select(hex);
+    if(!profile){note("EXE verification: unsupported executable SHA-256; no hooks installed");return false;}
     std::array<unsigned char,16> actual{};
-    const std::array<unsigned char,16> camera_expected={0x48,0x8b,0xc4,0x56,0x48,0x81,0xec,0xc0,0,0,0,0x80,0xb9,0x44,0x01,0};
-    std::array<unsigned char,16> camera_actual{};
-    return ok&&!strcmp(hex,"055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66")&&read(image+0x95d9d0,actual)&&actual==expected&&
-        read(image+0x89e5f0,camera_actual)&&camera_actual==camera_expected;
+    if(!read(image+profile->steering,actual)||actual!=builds::steering_signature){
+        note("EXE verification: steering signature mismatch");return false;
+    }
+    if(!read(image+profile->camera,actual)||actual!=builds::camera_signature){
+        note("EXE verification: camera signature mismatch");return false;
+    }
+    std::array<unsigned char,11> pause_actual{};
+    if(!read(image+profile->pause,pause_actual)||pause_actual!=builds::pause_signature){
+        note("EXE verification: pause signature mismatch");return false;
+    }
+    builds::active=profile;
+    snprintf(message,sizeof(message),"EXE verified: ETS2 %s",profile->version);note(message);
+    return true;
 }
 bool curve_value(float& curve){
+    if(!builds::active)return false;
     uintptr_t vtable=0,method=0;
-    if(!read(image+0x279c0c0,vtable)||!read(vtable+0x48,method)||method<image||method>=image+0x2000000)return false;
+    if(!read(image+builds::active->constants,vtable)||!read(vtable+0x48,method)||method<image||method>=image+0x2000000)return false;
     using Lookup=uintptr_t(*)(void*,const void*);
-    auto result=reinterpret_cast<Lookup>(method)(reinterpret_cast<void*>(image+0x279c0c0),reinterpret_cast<void*>(image+0x2df3648));
+    auto result=reinterpret_cast<Lookup>(method)(reinterpret_cast<void*>(image+builds::active->constants),reinterpret_cast<void*>(image+builds::active->curve_name));
     uintptr_t object=0;
     return read(result,object)&&read(object+0x50,curve)&&std::isfinite(curve)&&curve>=0&&curve<=20;
 }
 bool game_button(uint64_t token,bool& pressed){
+    if(!builds::active)return false;
     // Resolve afresh: profile switches and in-game rebinding can replace mix objects.
     struct Name {uint64_t token,zero1,zero2;};
     const Name name{token,0,0};
     uintptr_t vtable=0,method=0,object=0,actual_name=0,type=0;
-    const uintptr_t storage=image+0x279ba30;
+    const uintptr_t storage=image+builds::active->mixes;
     if(!read(storage,vtable)||!read(vtable+0x48,method)||method<image||method>=image+0x2000000)return false;
     using Lookup=uintptr_t(*)(void*,const void*);
     auto result=reinterpret_cast<Lookup>(method)(reinterpret_cast<void*>(storage),&name);
     if(!read(result,object)||!read(object+8,actual_name)||actual_name!=token||!read(object,type))return false;
-    if(type==image+0x2246228){
+    if(type==image+builds::active->analog_mix){
         float value=0;
         if(!read(object+0x178,value)||!std::isfinite(value)||value<0||value>1.001f)return false;
         pressed=value>=0.5f;return true;
     }
-    if(type==image+0x22453f0){
+    if(type==image+builds::active->button_mix){
         unsigned state=0;if(!read(object+0xf8,state)||state>2)return false;
         pressed=state==2;return true;
     }
@@ -296,21 +313,21 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
         runtime::image=image;runtime::verified=true;
         QueryPerformanceFrequency(&frequency);
         auto status=MH_Initialize();if(status!=MH_OK&&status!=MH_ERROR_ALREADY_INITIALIZED)return SCS_RESULT_generic_error;
-        auto steering_address=reinterpret_cast<void*>(image+0x95d9d0);
-        auto camera_address=reinterpret_cast<void*>(image+0x89e5f0);
+        auto steering_address=reinterpret_cast<void*>(image+builds::active->steering);
+        auto camera_address=reinterpret_cast<void*>(image+builds::active->camera);
         auto rollback=[&](){MH_RemoveHook(camera_address);MH_RemoveHook(steering_address);original=nullptr;original_camera=nullptr;runtime::verified=false;};
         if(MH_CreateHook(steering_address,reinterpret_cast<void*>(&update),reinterpret_cast<void**>(&original))!=MH_OK){rollback();return SCS_RESULT_generic_error;}
         if(MH_CreateHook(camera_address,reinterpret_cast<void*>(&camera_update),reinterpret_cast<void**>(&original_camera))!=MH_OK){rollback();return SCS_RESULT_generic_error;}
         HMODULE pinned=nullptr;
         if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_PIN,reinterpret_cast<LPCWSTR>(&update),&pinned)){rollback();return SCS_RESULT_generic_error;}
         if(MH_QueueEnableHook(steering_address)!=MH_OK||MH_QueueEnableHook(camera_address)!=MH_OK||MH_ApplyQueued()!=MH_OK){rollback();return SCS_RESULT_generic_error;}
-        note("EXE verified; ETS2 Mouse & Keyboard Steering v1.0.1 hooks installed; two control modes");
+        note("EXE verified; ETS2 Mouse & Keyboard Steering v1.0.2-dev hooks installed; two control modes");
     }
     const char* names[]={"truck.speed","truck.input.steering","truck.effective.steering"};bool ok=true;
     for(uintptr_t i=0;i<3;++i)if(p->register_for_channel(names[i],SCS_U32_NIL,SCS_VALUE_TYPE_float,SCS_TELEMETRY_CHANNEL_FLAG_no_value,channel,reinterpret_cast<void*>(i))!=SCS_RESULT_ok)ok=false;
     for(auto id:{SCS_TELEMETRY_EVENT_started,SCS_TELEMETRY_EVENT_paused,SCS_TELEMETRY_EVENT_frame_end})if(p->register_for_event(id,event,nullptr)!=SCS_RESULT_ok)ok=false;
     if(ok){bool capture=ui::start(),render=gfx::start();note(capture&&render?"F8 menu initialized":"F8 menu unavailable; use INI configuration");}
-    enabled=ok;note(ok?"TELEMETRY ready; ETS2 Mouse & Keyboard Steering 1.0.1":"TELEMETRY incomplete; writes disabled");return SCS_RESULT_ok;
+    enabled=ok;note(ok?"TELEMETRY ready; ETS2 Mouse & Keyboard Steering 1.0.2-dev":"TELEMETRY incomplete; writes disabled");return SCS_RESULT_ok;
 }
 SCSAPI_VOID scs_telemetry_shutdown(){enabled=false;running=false;speed_valid=false;runtime::release_pause();input_guard::detach();gfx::stop();ui::stop();view={};note("Shutdown; native hooks remain passive, DLL pinned");if(journal){fclose(journal);journal=nullptr;}}
 BOOL WINAPI DllMain(HINSTANCE instance,DWORD reason,LPVOID){if(reason==DLL_PROCESS_ATTACH)module=instance;return TRUE;}

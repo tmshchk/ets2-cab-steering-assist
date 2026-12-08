@@ -9,3 +9,8 @@
 .DS_Store
 
 *-preview.bmp
+
+/research/
+
+# Only the explicitly published experimental plugin binary is tracked.
+!/experimental/cab_steering_assist.dll

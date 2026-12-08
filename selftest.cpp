@@ -1,5 +1,6 @@
 #include <windows.h>
 #include "steering.hpp"
+#include "builds.hpp"
 #include "config.hpp"
 #include "native_input.hpp"
 #include <cstdio>
@@ -9,6 +10,17 @@ int main(){
     using steering_math::advance;
     int failures=0;
     auto check=[&](bool ok){if(!ok)++failures;};
+    // A build must match an exact executable hash; no fallback to another layout.
+    check(builds::select(nullptr)==nullptr);
+    check(builds::select("")==nullptr);
+    check(builds::select("ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff")==nullptr);
+    for(const auto& profile:builds::profiles){
+        check(builds::select(profile.sha256)==&profile);
+        std::string changed=profile.sha256;changed[0]=changed[0]=='0'?'1':'0';
+        check(builds::select(changed.c_str())==nullptr);
+    }
+    check(builds::profiles[0].steering==0x95d9d0&&builds::profiles[0].pause_owner==0x3714ff0);
+    check(builds::profiles[1].steering==0x95d7a0&&builds::profiles[1].pause_owner==0x3714f90);
     for(int hz:{30,60,120,240}){
         float angle=0;for(int i=0;i<hz;++i){auto r=advance(angle,1,1.0/hz,0.7f);check(r.valid);angle=r.accumulator;}
         check(std::fabs(angle-0.5f)<0.00001f);

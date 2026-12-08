@@ -1,5 +1,37 @@
 # Changelog / История изменений
 
+## 1.0.2-dev — Experimental build / Экспериментальная сборка — 2026-12-08
+
+### English
+
+> **EXPERIMENTAL — ETS2 1.62.2.1 players: please test this build.** Automated checks and offline comparison of the original Steam EXEs passed, but support for 1.62.2.1 has not yet been confirmed in-game. Keep your previous DLL so you can roll back if needed.
+
+- Added an exact Steam Windows x64 profile for **ETS2 1.62.2.1**, preserving the existing **1.62.3.3** profile.
+- Added per-build addresses for steering, camera input, bindings, language and menu pause handling.
+- The plugin log now includes the EXE SHA-256, selected game version and the precise reason for verification failure. Unknown EXEs still receive no hooks.
+
+Download the [experimental DLL](experimental/cab_steering_assist.dll). Completely close ETS2, back up your installed DLL, replace only `cab_steering_assist.dll` in `bin/win_x64/plugins/`, and keep your existing INI.
+
+Please test both F8 steering modes, mouse takeover with the cab-look button (usually RMB), repeated presses while turning, return to keyboard steering, and menu pause/apply/cancel. If it fails, report the behavior and provide `cab_steering_assist.log`, including the EXE hash.
+
+### Русский
+
+> **ЭКСПЕРИМЕНТАЛЬНАЯ СБОРКА — просим игроков с ETS2 1.62.2.1 протестировать обновление.** Автоматические проверки и сравнение оригинальных Steam EXE пройдены, но работа на 1.62.2.1 ещё не подтверждена в игре. Сохраните предыдущую DLL для возможного отката.
+
+- Добавлен отдельный профиль Steam Windows x64 для **ETS2 1.62.2.1** с сохранением поддержки **1.62.3.3**.
+- Для каждой сборки используются свои адреса руления, камеры, назначений кнопок, языка и паузы меню.
+- В журнал теперь выводятся SHA-256 EXE, определённая версия игры и точная причина отказа проверки. Неизвестные EXE по-прежнему отклоняются.
+
+Скачайте [экспериментальную DLL](experimental/cab_steering_assist.dll). Полностью закройте ETS2, сохраните установленную DLL и замените только `cab_steering_assist.dll` в `bin/win_x64/plugins/`. Свой INI с настройками оставьте.
+
+Проверьте оба режима F8, включение мышиного управления кнопкой обзора (обычно ПКМ), повторные нажатия в повороте, возврат к клавиатуре и паузу/применение/отмену в меню. Если возникнет ошибка, опишите поведение и приложите `cab_steering_assist.log` с хешем EXE.
+
+### ☕ Support My Work
+
+All my plugins are free and always will be. If you'd like to support future updates and new projects, you can [buy me a coffee on Patreon](https://www.patreon.com/cw/ingword).
+
+No paywalls. Just coffee, code, and trucks. 🚛
+
 ## 1.0.1 — 2026-12-02
 
 - Fixed keyboard-mode mouse takeover centering the wheel on every cab-look press. Seed the mouse accumulator from SDK effective steering (including digital-input interpolation), rather than controller +0x1e2c, which is a correction term. Invalid or unavailable effective steering leaves native keyboard control active.
