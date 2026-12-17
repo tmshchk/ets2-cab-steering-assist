@@ -1,5 +1,11 @@
 # Changelog / История изменений
 
+## v1.0.2
+
+Added the Steam Windows x64 profile for ETS2 1.62.4.2 (build 27379130), confirmed in-game.
+
+Добавлен профиль Steam Windows x64 для ETS2 1.62.4.2 (Build 27379130). Работа подтверждена в игре.
+
 ## 1.0.2-dev — Experimental build / Экспериментальная сборка — 2026-12-08
 
 ### English

@@ -4,7 +4,7 @@ Switch between steering and looking around with one button.
 
 [![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
 
-**Euro Truck Simulator 2 · Windows x64 · v1.0.1**
+**Euro Truck Simulator 2 · Windows x64 · v1.0.2**
 
 [English](#english) · [Русский](#русский) · [Download / Скачать](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest)
 
@@ -35,7 +35,7 @@ In mouse-steering mode, releasing a correction key keeps the resulting steering 
 
 ### Download and install
 
-1. Download **[ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.1/ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip)** from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). GitHub's automatic **Source code** archives are for building, not installation.
+1. Download **[ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.2/ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip)** from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). GitHub's automatic **Source code** archives are for building, not installation.
 2. Completely close ETS2. Extract `cab_steering_assist.dll` and `cab_steering_assist.ini` into `<ETS2 installation>/bin/win_x64/plugins/`. Create `plugins` if needed. This is the game installation, not the Documents mod folder.
 3. Start ETS2 and choose **Keyboard** or **Keyboard + mouse steering** in the game's Controls settings. Assign your steering and cab-look keys in the game.
 4. Return to the drive, press **F8**, select the matching card and click **Apply**.
@@ -79,10 +79,12 @@ Use decimal points. Rates accept `0.01`–`3.00`, with `high_speed_rate` no grea
 
 ### Compatibility and troubleshooting
 
-Tested in single-player on **Windows x64, DirectX 11, ETS2 1.62.3.3**. Only this executable SHA256 is supported:
+Confirmed in-game on **ETS2 1.62.4.2** (Steam build 27379130) and previously on **1.62.3.3**, Windows x64 / DirectX 11. The **1.62.2.1** profile has offline verification only. Supported executable SHA-256 hashes:
 
 ```text
-055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
+1.62.4.2  a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485
+1.62.3.3  055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
+1.62.2.1  ad151f65251c575bb2517125cc8cc2008236658e2aeabe34fe5b613e253ff2c6
 ```
 
 Other executable builds are rejected automatically; a game update may require a plugin update. Multiplayer compatibility has not been verified. This is an unofficial project, not affiliated with SCS Software.
@@ -134,7 +136,7 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 ### Скачать и установить
 
-1. Скачайте **[ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.1/ETS2-Mouse-Keyboard-Steering-v1.0.1-win64.zip)** из [релизов](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). Автоматические архивы GitHub **Source code** содержат исходники, а не готовую DLL.
+1. Скачайте **[ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.2/ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip)** из [релизов](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). Автоматические архивы GitHub **Source code** содержат исходники, а не готовую DLL.
 2. Полностью закройте ETS2. Распакуйте `cab_steering_assist.dll` и `cab_steering_assist.ini` в `<папка установки ETS2>/bin/win_x64/plugins/`. Если папки `plugins` нет, создайте её. Это папка установленной игры, а не каталог модов в «Документах».
 3. Запустите ETS2 и выберите в настройках игры **«Клавиатура»** или **«Клавиатура + мышь для руления»**. Там же назначьте клавиши руления и обзора.
 4. Вернитесь в поездку, нажмите **F8**, выберите соответствующую карточку и нажмите **«Применить»**.
@@ -178,10 +180,12 @@ high_speed_kmh=60
 
 ### Совместимость и решение проблем
 
-Проверено в одиночной игре: **Windows x64, DirectX 11, ETS2 1.62.3.3**. Поддерживается только следующий SHA256 игрового EXE:
+Работа подтверждена в игре на **ETS2 1.62.4.2** (Steam Build 27379130) и ранее на **1.62.3.3**, Windows x64 / DirectX 11. Профиль **1.62.2.1** проверен только офлайн. Поддерживаемые SHA-256 игрового EXE:
 
 ```text
-055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
+1.62.4.2  a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485
+1.62.3.3  055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
+1.62.2.1  ad151f65251c575bb2517125cc8cc2008236658e2aeabe34fe5b613e253ff2c6
 ```
 
 Другие сборки EXE автоматически отклоняются; после обновления игры может потребоваться обновление плагина. Совместимость с мультиплеером не проверена. Это неофициальный проект, не связанный с SCS Software.
