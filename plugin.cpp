@@ -102,7 +102,7 @@ bool verify(){
         note("EXE verification: pause signature mismatch");return false;
     }
     builds::active=profile;
-    snprintf(message,sizeof(message),"EXE verified: ETS2 %s",profile->version);note(message);
+    snprintf(message,sizeof(message),"EXE verified: %s",profile->version);note(message);
     return true;
 }
 bool curve_value(float& curve){
@@ -306,7 +306,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
     if(version!=SCS_TELEMETRY_VERSION_1_00&&version!=SCS_TELEMETRY_VERSION_1_01)return SCS_RESULT_unsupported;
     if(!params)return SCS_RESULT_generic_error;
     const auto* p=static_cast<const scs_telemetry_init_params_v100_t*>(params);
-    if(!p->common.game_id||strcmp(p->common.game_id,"eut2"))return SCS_RESULT_unsupported;
+    if(!p->common.game_id||(strcmp(p->common.game_id,"eut2") && strcmp(p->common.game_id,"ats")))return SCS_RESULT_unsupported;
     running=false;speed_valid=false;last_frame=0;reload_config();
     if(!original){
         if(!verify()){note("EXE verification FAILED; no hook");return SCS_RESULT_unsupported;}
@@ -321,13 +321,13 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version,const scs_telemetry_ini
         HMODULE pinned=nullptr;
         if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_PIN,reinterpret_cast<LPCWSTR>(&update),&pinned)){rollback();return SCS_RESULT_generic_error;}
         if(MH_QueueEnableHook(steering_address)!=MH_OK||MH_QueueEnableHook(camera_address)!=MH_OK||MH_ApplyQueued()!=MH_OK){rollback();return SCS_RESULT_generic_error;}
-        note("EXE verified; ETS2 Mouse & Keyboard Steering v1.0.2 hooks installed; two control modes");
+        note("EXE verified; Mouse & Keyboard Steering v1.1.0 hooks installed; two control modes");
     }
     const char* names[]={"truck.speed","truck.input.steering","truck.effective.steering"};bool ok=true;
     for(uintptr_t i=0;i<3;++i)if(p->register_for_channel(names[i],SCS_U32_NIL,SCS_VALUE_TYPE_float,SCS_TELEMETRY_CHANNEL_FLAG_no_value,channel,reinterpret_cast<void*>(i))!=SCS_RESULT_ok)ok=false;
     for(auto id:{SCS_TELEMETRY_EVENT_started,SCS_TELEMETRY_EVENT_paused,SCS_TELEMETRY_EVENT_frame_end})if(p->register_for_event(id,event,nullptr)!=SCS_RESULT_ok)ok=false;
     if(ok){bool capture=ui::start(),render=gfx::start();note(capture&&render?"F8 menu initialized":"F8 menu unavailable; use INI configuration");}
-    enabled=ok;note(ok?"TELEMETRY ready; ETS2 Mouse & Keyboard Steering 1.0.2":"TELEMETRY incomplete; writes disabled");return SCS_RESULT_ok;
+    enabled=ok;note(ok?"TELEMETRY ready; Mouse & Keyboard Steering 1.1.0":"TELEMETRY incomplete; writes disabled");return SCS_RESULT_ok;
 }
 SCSAPI_VOID scs_telemetry_shutdown(){enabled=false;running=false;speed_valid=false;runtime::release_pause();input_guard::detach();gfx::stop();ui::stop();view={};note("Shutdown; native hooks remain passive, DLL pinned");if(journal){fclose(journal);journal=nullptr;}}
 BOOL WINAPI DllMain(HINSTANCE instance,DWORD reason,LPVOID){if(reason==DLL_PROCESS_ATTACH)module=instance;return TRUE;}

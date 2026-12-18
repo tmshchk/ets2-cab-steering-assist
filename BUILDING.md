@@ -1,4 +1,4 @@
-# Build ETS2 Mouse & Keyboard Steering
+# Build Mouse & Keyboard Steering (ETS2 / ATS)
 
 **English** | [Русский](BUILDING.ru.md)
 

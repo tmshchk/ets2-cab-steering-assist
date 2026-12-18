@@ -21,7 +21,10 @@ inline constexpr Profile profiles[]{
      0x2db61e0, 0x3fc2b0, 0x3714f90},
     {"1.62.4.2", "a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485",
      0x95e170, 0x89eda0, 0x279e0c0, 0x2df57e8, 0x279da30, 0x22483b8, 0x2247580,
-     0x2db81e0, 0x3fc500, 0x37171a8}
+     0x2db81e0, 0x3fc500, 0x37171a8},
+    {"1.62.3.2", "5b464cd13bfe4a1602de1bb9fdad8ef23f2b7a371ae48e9bfcb3634f326291c0",
+     0x95eeb0, 0x89fae0, 0x27a4e20, 0x2dfc548, 0x27a4790, 0x2249690, 0x2248848,
+     0x2dbef40, 0x3fd1c0, 0x371df00}
 };
 inline const Profile* active=nullptr;
 inline const Profile* select(const char* sha256){

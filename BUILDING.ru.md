@@ -1,4 +1,4 @@
-# Сборка ETS2 Mouse & Keyboard Steering
+# Сборка Mouse & Keyboard Steering (ETS2 / ATS)
 
 [English](BUILDING.md) | **Русский**
 

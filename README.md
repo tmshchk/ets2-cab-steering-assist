@@ -1,26 +1,31 @@
-# ETS2 Mouse & Keyboard Steering
+# Mouse & Keyboard Steering for ETS2 & ATS
 
 Switch between steering and looking around with one button.
 
 [![Patreon — Support My Work](https://img.shields.io/badge/Patreon-Support%20My%20Work-FF424D?style=flat&logo=patreon&logoColor=white)](https://www.patreon.com/cw/ingword)
 
-**Euro Truck Simulator 2 · Windows x64 · v1.0.2**
+**Steam · Windows x64 · DirectX 11 · v1.1.0**
 
 [English](#english) · [Русский](#русский) · [Download / Скачать](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest)
 
 ## English
 
+**New in v1.1.0 — American Truck Simulator support.** The same DLL now works in both games. Steering was tested in-game on ATS 1.62.3.2.
+
+- American Truck Simulator **1.62.3.2** (Steam Build 27377655)
+- Euro Truck Simulator 2 **1.62.4.2** (Steam Build 27379130)
+
 ### Why I made this
 
 I play ETS2 with a keyboard and mouse, using the mouse to steer. Holding the cab-look button freezes steering, which makes junctions and roundabouts awkward: I want to check traffic and still adjust my turn. I couldn't find a solution online, and assigning extra steering keys in the game didn't solve it, so I wrote this plugin.
 
-**ETS2 Mouse & Keyboard Steering 1.0 gives you two ways to share steering and cab look between the mouse and keyboard.** It changes steering and look input; throttle, brake, gears and other controls stay with the game. It needs no injector or virtual-controller driver.
+**Mouse & Keyboard Steering gives you two ways to share steering and cab look between the mouse and keyboard.** It changes steering and look input; throttle, brake, gears and other controls stay with the game. It needs no injector or virtual-controller driver.
 
 ### First configure the game, then the plugin
 
-**Choose your control mode in ETS2 first. The plugin's F8 menu does not change the game's control-device setting. Both settings must match.**
+**Choose your control mode in the game first. The plugin's F8 menu does not change the game's control-device setting. Both settings must match.**
 
-| First, in ETS2 Controls | Then, in the F8 menu | Look button released | Look button held |
+| First, in the game’s Controls | Then, in the F8 menu | Look button released | Look button held |
 | --- | --- | --- | --- |
 | **Keyboard + mouse steering** | **Mouse steering** | Mouse steers normally. | Mouse looks around; the game's steering keys make corrections. |
 | **Keyboard** | **Keyboard steering** | Keyboard steers; mouse looks around freely. | Mouse steers; cab look is frozen. Release to return to keyboard steering and game auto-centering, if enabled. |
@@ -35,9 +40,9 @@ In mouse-steering mode, releasing a correction key keeps the resulting steering 
 
 ### Download and install
 
-1. Download **[ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.2/ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip)** from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). GitHub's automatic **Source code** archives are for building, not installation.
-2. Completely close ETS2. Extract `cab_steering_assist.dll` and `cab_steering_assist.ini` into `<ETS2 installation>/bin/win_x64/plugins/`. Create `plugins` if needed. This is the game installation, not the Documents mod folder.
-3. Start ETS2 and choose **Keyboard** or **Keyboard + mouse steering** in the game's Controls settings. Assign your steering and cab-look keys in the game.
+1. Download **[ETS2-ATS-Mouse-Keyboard-Steering-v1.1.0-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.1.0/ETS2-ATS-Mouse-Keyboard-Steering-v1.1.0-win64.zip)** from [Releases](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). GitHub's automatic **Source code** archives are for building, not installation.
+2. Completely close the game. Extract `cab_steering_assist.dll` and `cab_steering_assist.ini` into `<game folder>/bin/win_x64/plugins/`. Create `plugins` if needed. This is the game installation, not the Documents mod folder.
+3. Start the game and choose **Keyboard** or **Keyboard + mouse steering** in the game's Controls settings. Assign your steering and cab-look keys in the game.
 4. Return to the drive, press **F8**, select the matching card and click **Apply**.
 
 **Updating from 0.5:** replace the DLL while the game is closed and keep your existing INI to preserve your rates. A missing `mode` setting defaults to `mouse`, keeping the previous behavior. Remove old diagnostic `steer_probe.dll` / `native_steer_probe.dll` files if you used them. Other plugins can stay installed.
@@ -46,7 +51,7 @@ In mouse-steering mode, releasing a correction key keeps the resulting steering 
 
 F8 opens settings while parked or driving and pauses the game. Camera and steering input are blocked while the menu is open. Click a card and **Apply** to save the selection; **F8 / Esc** closes without applying a pending choice. Arrow keys and Enter also work. Closing the menu releases the plugin's pause; the first mouse sample is discarded to avoid a cursor-induced jump. If the menu cannot open with a pause, a brief message explains the failure.
 
-The menu uses Russian when the game language is Russian, and English otherwise. F8 is reserved for the plugin. Applying a card saves the plugin mode only: to change the game's control type, close the menu and change it in ETS2 first.
+The menu uses Russian when the game language is Russian, and English otherwise. F8 is reserved for the plugin. Applying a card saves the plugin mode only: to change the game's control type, close the menu and change it in the game first.
 
 ### INI settings
 
@@ -79,17 +84,18 @@ Use decimal points. Rates accept `0.01`–`3.00`, with `high_speed_rate` no grea
 
 ### Compatibility and troubleshooting
 
-Confirmed in-game on **ETS2 1.62.4.2** (Steam build 27379130) and previously on **1.62.3.3**, Windows x64 / DirectX 11. The **1.62.2.1** profile has offline verification only. Supported executable SHA-256 hashes:
+ATS 1.62.3.2 (Steam build 27377655) supports both steering modes. Confirmed in-game on **ETS2 1.62.4.2** (Steam build 27379130) and previously on **1.62.3.3**, Windows x64 / DirectX 11. The **1.62.2.1** profile has offline verification only. Supported executable SHA-256 hashes:
 
 ```text
-1.62.4.2  a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485
-1.62.3.3  055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
-1.62.2.1  ad151f65251c575bb2517125cc8cc2008236658e2aeabe34fe5b613e253ff2c6
+ATS  1.62.3.2  5b464cd13bfe4a1602de1bb9fdad8ef23f2b7a371ae48e9bfcb3634f326291c0
+ETS2 1.62.4.2  a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485
+ETS2 1.62.3.3  055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
+ETS2 1.62.2.1  ad151f65251c575bb2517125cc8cc2008236658e2aeabe34fe5b613e253ff2c6
 ```
 
 Other executable builds are rejected automatically; a game update may require a plugin update. Multiplayer compatibility has not been verified. This is an unofficial project, not affiliated with SCS Software.
 
-If steering does not work, first check that the game control type matches the F8 card, then check in-game assignments and `cab_steering_assist.log` beside the DLL. If centering is missing in Keyboard steering mode, check the game's centering option. To uninstall, close ETS2 and remove the DLL. The plugin does not rewrite your game profile.
+If steering does not work, first check that the game control type matches the F8 card, then check in-game assignments and `cab_steering_assist.log` beside the DLL. If centering is missing in Keyboard steering mode, check the game's centering option. To uninstall, close the game and remove the DLL. The plugin does not rewrite your game profile.
 
 [MIT license](LICENSE.txt) · [MinHook license](MINHOOK-LICENSE.txt) · [SCS SDK license](SCS-SDK-LICENSE.txt) · [Build instructions](BUILDING.md)
 
@@ -111,17 +117,22 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 ## Русский
 
+**Новое в v1.1.0 — поддержка American Truck Simulator.** Одна DLL теперь работает в обеих играх. Руление проверено в игре на ATS 1.62.3.2.
+
+- American Truck Simulator **1.62.3.2** (Steam Build 27377655)
+- Euro Truck Simulator 2 **1.62.4.2** (Steam Build 27379130)
+
 ### Зачем я сделал этот плагин
 
 Я играю в ETS2 с клавиатуры и мыши: мышью поворачиваю руль. Когда зажимаю кнопку обзора из кабины, руление блокируется. На перекрёстках и кольцевом движении это неудобно: хочется посмотреть по сторонам и при этом продолжать корректировать поворот. Готового решения я не нашёл, а назначение дополнительных клавиш руления в самой игре не помогло. Поэтому написал этот плагин.
 
-**В ETS2 Mouse & Keyboard Steering 1.0 есть два способа разделить руление и обзор между мышью и клавиатурой.** Плагин меняет обработку руля и обзора; газ, тормоз, передачи и остальные действия остаются за игрой. Инжектор и виртуальный контроллер не нужны.
+**В Mouse & Keyboard Steering есть два способа разделить руление и обзор между мышью и клавиатурой.** Плагин меняет обработку руля и обзора; газ, тормоз, передачи и остальные действия остаются за игрой. Инжектор и виртуальный контроллер не нужны.
 
 ### Сначала настройте игру, затем плагин
 
-**Первым делом выберите тип управления в настройках ETS2. Меню плагина по F8 не переключает игровое устройство управления. Настройка игры и выбранная карточка должны совпадать.**
+**Первым делом выберите тип управления в настройках игры. Меню плагина по F8 не переключает игровое устройство управления. Настройка игры и выбранная карточка должны совпадать.**
 
-| Сначала в настройках ETS2 | Затем в меню F8 | Кнопка обзора отпущена | Кнопка обзора зажата |
+| Сначала в настройках игры | Затем в меню F8 | Кнопка обзора отпущена | Кнопка обзора зажата |
 | --- | --- | --- | --- |
 | **Клавиатура + мышь для руления** | **Руль — мышь** | Мышь управляет рулём. | Мышь осматривает кабину, а назначенные в игре клавиши позволяют подруливать. |
 | **Клавиатура** | **Руль — клавиатура** | Клавиатура управляет рулём, мышь свободно осматривает кабину. | Мышь управляет рулём, обзор зафиксирован. После отпускания возвращаются клавиатурное руление и штатное автоцентрирование, если оно включено. |
@@ -136,9 +147,9 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 ### Скачать и установить
 
-1. Скачайте **[ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.0.2/ETS2-Mouse-Keyboard-Steering-v1.0.2-win64.zip)** из [релизов](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). Автоматические архивы GitHub **Source code** содержат исходники, а не готовую DLL.
-2. Полностью закройте ETS2. Распакуйте `cab_steering_assist.dll` и `cab_steering_assist.ini` в `<папка установки ETS2>/bin/win_x64/plugins/`. Если папки `plugins` нет, создайте её. Это папка установленной игры, а не каталог модов в «Документах».
-3. Запустите ETS2 и выберите в настройках игры **«Клавиатура»** или **«Клавиатура + мышь для руления»**. Там же назначьте клавиши руления и обзора.
+1. Скачайте **[ETS2-ATS-Mouse-Keyboard-Steering-v1.1.0-win64.zip](https://github.com/tmshchk/ets2-cab-steering-assist/releases/download/v1.1.0/ETS2-ATS-Mouse-Keyboard-Steering-v1.1.0-win64.zip)** из [релизов](https://github.com/tmshchk/ets2-cab-steering-assist/releases/latest). Автоматические архивы GitHub **Source code** содержат исходники, а не готовую DLL.
+2. Полностью закройте игру. Распакуйте `cab_steering_assist.dll` и `cab_steering_assist.ini` в `<папка установки игры>/bin/win_x64/plugins/`. Если папки `plugins` нет, создайте её. Это папка установленной игры, а не каталог модов в «Документах».
+3. Запустите игру и выберите в настройках игры **«Клавиатура»** или **«Клавиатура + мышь для руления»**. Там же назначьте клавиши руления и обзора.
 4. Вернитесь в поездку, нажмите **F8**, выберите соответствующую карточку и нажмите **«Применить»**.
 
 **Обновление с 0.5:** замените DLL при закрытой игре, а свой INI сохраните — так останутся ваши скорости подруливания. Если `mode` отсутствует, используется `mouse`: прежнее поведение сохраняется. Если вы пользовались диагностическими версиями, удалите старые `steer_probe.dll` / `native_steer_probe.dll`. Остальные плагины удалять не нужно.
@@ -147,7 +158,7 @@ No paywalls. Just coffee, code, and trucks. 🚛
 
 F8 открывает настройки на стоянке и на ходу, ставя игру на паузу. Пока меню открыто, камера и руль не получают ввод. Выберите карточку и нажмите **«Применить»**, чтобы сохранить режим. **F8 / Esc** закрывают меню без применения нового выбора. Также работают стрелки и Enter. После закрытия снимается пауза плагина; первый мышиный отсчёт пропускается, чтобы движение курсора не вызвало рывок. Если меню не удастся открыть с паузой, появится краткое сообщение.
 
-При русском языке игры меню тоже русское, при остальных — английское. F8 зарезервирована плагином. Кнопка «Применить» сохраняет только режим плагина: для смены типа управления сначала измените его в самой ETS2.
+При русском языке игры меню тоже русское, при остальных — английское. F8 зарезервирована плагином. Кнопка «Применить» сохраняет только режим плагина: для смены типа управления сначала измените его в самой игре.
 
 ### Настройки INI
 
@@ -180,17 +191,18 @@ high_speed_kmh=60
 
 ### Совместимость и решение проблем
 
-Работа подтверждена в игре на **ETS2 1.62.4.2** (Steam Build 27379130) и ранее на **1.62.3.3**, Windows x64 / DirectX 11. Профиль **1.62.2.1** проверен только офлайн. Поддерживаемые SHA-256 игрового EXE:
+В ATS 1.62.3.2 (Steam Build 27377655) доступны оба режима руления. Работа подтверждена в игре на **ETS2 1.62.4.2** (Steam Build 27379130) и ранее на **1.62.3.3**, Windows x64 / DirectX 11. Профиль **1.62.2.1** проверен только офлайн. Поддерживаемые SHA-256 игрового EXE:
 
 ```text
-1.62.4.2  a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485
-1.62.3.3  055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
-1.62.2.1  ad151f65251c575bb2517125cc8cc2008236658e2aeabe34fe5b613e253ff2c6
+ATS  1.62.3.2  5b464cd13bfe4a1602de1bb9fdad8ef23f2b7a371ae48e9bfcb3634f326291c0
+ETS2 1.62.4.2  a94f930a4321ec4f1e984e4550b72667af50e8ae0a0cb9057c22dfa69755c485
+ETS2 1.62.3.3  055ec5343d53bd427de54b06eca74937f0d348dbb0c5d71862edddcf45e2db66
+ETS2 1.62.2.1  ad151f65251c575bb2517125cc8cc2008236658e2aeabe34fe5b613e253ff2c6
 ```
 
 Другие сборки EXE автоматически отклоняются; после обновления игры может потребоваться обновление плагина. Совместимость с мультиплеером не проверена. Это неофициальный проект, не связанный с SCS Software.
 
-Если руление не работает, сначала сверьте тип управления в игре с карточкой F8, затем игровые назначения и `cab_steering_assist.log` рядом с DLL. Если в клавиатурном режиме руль не возвращается в центр, проверьте настройку центрирования в игре. Для удаления закройте ETS2 и удалите DLL. Плагин не переписывает игровой профиль.
+Если руление не работает, сначала сверьте тип управления в игре с карточкой F8, затем игровые назначения и `cab_steering_assist.log` рядом с DLL. Если в клавиатурном режиме руль не возвращается в центр, проверьте настройку центрирования в игре. Для удаления закройте игру и удалите DLL. Плагин не переписывает игровой профиль.
 
 [Лицензия MIT](LICENSE.txt) · [Лицензия MinHook](MINHOOK-LICENSE.txt) · [Лицензия SCS SDK](SCS-SDK-LICENSE.txt) · [Сборка из исходников](BUILDING.ru.md)
 

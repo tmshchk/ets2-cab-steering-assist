@@ -1,5 +1,11 @@
 # Changelog / История изменений
 
+## v1.1.0
+
+**New in v1.1.0 — American Truck Simulator support.** The same DLL now works in both games. Steering was tested in-game on ATS 1.62.3.2.
+
+**Новое в v1.1.0 — поддержка American Truck Simulator.** Одна DLL теперь работает в обеих играх. Руление проверено в игре на ATS 1.62.3.2.
+
 ## v1.0.2
 
 Added the Steam Windows x64 profile for ETS2 1.62.4.2 (build 27379130), confirmed in-game.
